@@ -1,0 +1,29 @@
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-cafe-dark: #1A1613;
+  --color-cafe-light: #F9F6F0;
+  --color-cafe-accent: #C59A6F;
+  --color-cafe-green: #2C4A3E;
+  --color-cafe-gray: #3A3430;
+  --font-sans: 'Vazirmatn', sans-serif;
+}
+
+body {
+  @apply bg-cafe-dark text-cafe-light font-sans antialiased;
+  background-image: radial-gradient(circle at top right, rgba(197, 154, 111, 0.08), transparent 40%),
+                    radial-gradient(circle at bottom left, rgba(44, 74, 62, 0.1), transparent 50%);
+  min-height: 100vh;
+  margin: 0;
+}
+
+/* افکت لوکس شیشه‌ای برای بوردها */
+.glass-panel {
+  @apply bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl transition-all duration-300;
+}
+
+/* افکت شیشه‌ای نرم برای کارت‌های سفارش */
+.glass-card {
+  @apply bg-white/[0.02] backdrop-blur-sm border border-white/5 rounded-xl hover:border-cafe-accent/30 transition-all duration-300;
+}

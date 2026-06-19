@@ -1,0 +1,22 @@
+services:
+  postgres_db:
+    image: postgres:15-alpine
+    container_name: cafe_postgres
+    environment:
+      POSTGRES_USER: cafe_admin
+      POSTGRES_PASSWORD: cafe_secure_password
+      POSTGRES_DB: cafe_management
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+
+  redis_cache:
+    image: redis:7-alpine
+    container_name: cafe_redis
+    ports:
+      - "6379:6379"
+
+volumes:
+  postgres_data:
